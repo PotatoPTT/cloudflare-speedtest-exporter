@@ -65,6 +65,8 @@ impl CloudflareClient {
         resolved_addrs: &[SocketAddr],
         ip_version: IpVersion,
     ) -> Result<Self> {
+        crate::install_crypto_provider();
+
         let mut headers = HeaderMap::new();
         headers.insert(
             REFERER,

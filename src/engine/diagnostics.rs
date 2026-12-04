@@ -35,6 +35,8 @@ pub async fn measure_dns(
 /// Measures TLS handshake latency (excluding TCP connection time) against the first
 /// reachable address in `addrs`.
 pub async fn measure_tls(host: &str, addrs: &[SocketAddr]) -> Result<f64> {
+    crate::install_crypto_provider();
+
     let mut root_store = rustls::RootCertStore::empty();
     root_store.extend(webpki_roots::TLS_SERVER_ROOTS.iter().cloned());
 

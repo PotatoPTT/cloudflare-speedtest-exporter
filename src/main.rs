@@ -260,8 +260,14 @@ async fn wait_for_shutdown_signal() {
     }
 }
 
+/// Installs the process-wide default rustls CryptoProvider (`aws-lc-rs`, with post-quantum
+/// key exchange support). Idempotent so both `main` and library tests can call it safely.
+pub(crate) fn install_crypto_provider() {
+    let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
+}
+
 fn main() -> ExitCode {
-    let _ = rustls::crypto::ring::default_provider().install_default();
+    install_crypto_provider();
 
     let cmd = match parse_args() {
         Ok(cmd) => cmd,
